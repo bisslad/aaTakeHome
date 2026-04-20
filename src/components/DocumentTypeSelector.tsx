@@ -1,7 +1,4 @@
 import Box from '@mui/material/Box';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import Typography from '@mui/material/Typography';
 import type { DocumentType } from '../types/ocr';
 import { getDocTypeLabel } from '../utils/docTypeLabels';
 
@@ -19,26 +16,47 @@ export default function DocumentTypeSelector({
   disabled = false,
 }: DocumentTypeSelectorProps) {
   return (
-    <Box>
-      <Typography variant="subtitle2" gutterBottom>
-        Document Type
-      </Typography>
-      <ToggleButtonGroup
-        value={value}
-        exclusive
-        onChange={(_e, newValue: DocumentType | null) => {
-          if (newValue !== null) onChange(newValue);
-        }}
-        fullWidth
-        disabled={disabled}
-        size="small"
-      >
-        {DOC_TYPES.map((dt) => (
-          <ToggleButton key={dt} value={dt} sx={{ textTransform: 'none' }}>
+    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+      {DOC_TYPES.map((dt) => {
+        const isSelected = value === dt;
+        return (
+          <Box
+            key={dt}
+            component="button"
+            type="button"
+            disabled={disabled}
+            onClick={() => onChange(dt)}
+            sx={{
+              flex: { xs: '1 1 100%', sm: '1 1 0' },
+              px: 2,
+              py: 1.25,
+              border: '2px solid',
+              borderColor: isSelected ? 'primary.main' : 'grey.300',
+              borderRadius: 0,
+              bgcolor: isSelected ? 'primary.main' : 'background.paper',
+              color: isSelected ? '#2D2D2D' : 'text.primary',
+              fontWeight: isSelected ? 700 : 500,
+              fontSize: '0.875rem',
+              fontFamily: 'inherit',
+              cursor: disabled ? 'default' : 'pointer',
+              opacity: disabled ? 0.5 : 1,
+              transition: 'all 0.2s ease',
+              outline: 'none',
+              '&:hover:not(:disabled)': {
+                borderColor: 'primary.main',
+                bgcolor: isSelected ? 'primary.dark' : 'rgba(255, 184, 0, 0.08)',
+              },
+              '&:focus-visible': {
+                outline: '2px solid',
+                outlineColor: 'primary.main',
+                outlineOffset: 2,
+              },
+            }}
+          >
             {getDocTypeLabel(dt)}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+          </Box>
+        );
+      })}
     </Box>
   );
 }

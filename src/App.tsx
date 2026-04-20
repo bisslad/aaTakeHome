@@ -1,17 +1,32 @@
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
-import Container from '@mui/material/Container';
-import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import Divider from '@mui/material/Divider';
-import theme from './theme';
+import Footer from './components/Footer';
+import Header from './components/Header';
+import ProgressBar from './components/ProgressBar';
 import UploadForm from './components/UploadForm';
-import StatusPanel from './components/StatusPanel';
 import { useDocumentUpload } from './hooks/useDocumentUpload';
+import theme from './theme';
+
+function getStep(uploadState: string, docType: unknown, file: unknown): number {
+  if (
+    uploadState === 'UPLOADING' ||
+    uploadState === 'SCANNING' ||
+    uploadState === 'SUCCESS' ||
+    uploadState === 'REJECTED' ||
+    uploadState === 'ERROR'
+  )
+    return 3;
+  if (file) return 2;
+  if (docType) return 2;
+  return 1;
+}
 
 export default function App() {
   const upload = useDocumentUpload();
+  const currentStep = getStep(upload.uploadState, upload.docType, upload.file);
 
   return (
     <ThemeProvider theme={theme}>
@@ -20,41 +35,31 @@ export default function App() {
         sx={{
           minHeight: '100vh',
           bgcolor: 'background.default',
-          py: 4,
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
-        <Container maxWidth="sm">
-          {/* Header */}
-          <Box sx={{ textAlign: 'center', mb: 3 }}>
-            <Typography
-              variant="h5"
-              component="h1"
-              sx={{ color: 'secondary.main' }}
-            >
-              AA Ireland
+        <Header />
+
+        <Container maxWidth="sm" sx={{ flex: 1, py: { xs: 3, sm: 4 } }}>
+          {/* Progress */}
+          <ProgressBar currentStep={currentStep} totalSteps={3} />
+
+          {/* Page heading */}
+          <Box sx={{ mb: 3 }}>
+            <Typography variant="h4" component="h1" sx={{ color: 'text.primary', mb: 0.5 }}>
+              Document Upload
             </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Motor Insurance — Document Upload Portal
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              Upload supporting documents to validate your quote discount
             </Typography>
           </Box>
 
-          <Paper sx={{ p: 3 }} elevation={2}>
-            <Typography variant="h6" gutterBottom>
-              Upload Supporting Document
-            </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-              Upload one of the following documents to validate your quote
-              discount: No Claims Bonus Letter, Gap in Cover Letter, or Policy
-              Schedule.
-            </Typography>
-
-            <UploadForm upload={upload} />
-
-            <Divider sx={{ my: 3 }} />
-
-            <StatusPanel upload={upload} />
-          </Paper>
+          {/* Step-based upload flow */}
+          <UploadForm upload={upload} />
         </Container>
+
+        <Footer />
       </Box>
     </ThemeProvider>
   );

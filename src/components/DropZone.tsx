@@ -74,25 +74,35 @@ export default function DropZone({ onFileSelected, disabled = false }: DropZoneP
         onDragLeave={handleDragLeave}
         sx={{
           border: '2px dashed',
-          borderColor: isDragOver ? 'primary.main' : 'grey.400',
-          borderRadius: 2,
-          p: 4,
+          borderColor: isDragOver ? 'primary.main' : 'grey.300',
+          borderRadius: 0,
+          p: { xs: 3, sm: 5 },
           textAlign: 'center',
           cursor: disabled ? 'default' : 'pointer',
-          bgcolor: isDragOver ? 'action.hover' : 'background.paper',
+          bgcolor: isDragOver ? 'rgba(255, 184, 0, 0.06)' : 'background.paper',
           transition: 'all 0.2s ease-in-out',
           opacity: disabled ? 0.5 : 1,
           '&:hover': disabled
             ? {}
-            : { borderColor: 'primary.main', bgcolor: 'action.hover' },
+            : {
+                borderColor: 'primary.main',
+                bgcolor: 'rgba(255, 184, 0, 0.04)',
+              },
         }}
       >
-        <CloudUploadIcon sx={{ fontSize: 48, color: 'grey.500', mb: 1 }} />
-        <Typography variant="body1" color="text.secondary">
+        <CloudUploadIcon
+          sx={{
+            fontSize: 52,
+            color: isDragOver ? 'primary.main' : 'grey.400',
+            mb: 1.5,
+            transition: 'color 0.2s',
+          }}
+        />
+        <Typography variant="body1" sx={{ color: 'text.primary', fontWeight: 500, mb: 0.5 }}>
           Drag &amp; drop your document here
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          or click to browse (PDF, JPG, PNG — max 10 MB)
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          or click to browse &middot; PDF, JPG, PNG &middot; max 10 MB
         </Typography>
         <input
           ref={inputRef}
@@ -103,7 +113,7 @@ export default function DropZone({ onFileSelected, disabled = false }: DropZoneP
         />
       </Box>
       {validationError && (
-        <Alert severity="error" sx={{ mt: 1 }}>
+        <Alert severity="error" sx={{ mt: 1.5, borderRadius: 0 }}>
           {validationError}
         </Alert>
       )}

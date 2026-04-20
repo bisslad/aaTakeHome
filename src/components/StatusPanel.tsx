@@ -1,11 +1,14 @@
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DescriptionIcon from '@mui/icons-material/Description';
-import Alert from '@mui/material/Alert';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
 import CircularProgress from '@mui/material/CircularProgress';
 import Fade from '@mui/material/Fade';
 import LinearProgress from '@mui/material/LinearProgress';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { UseDocumentUploadReturn } from '../hooks/useDocumentUpload';
 import RejectionCard from './RejectionCard';
@@ -21,7 +24,7 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
   return (
     <Box
       sx={{
-        minHeight: 120,
+        minHeight: 100,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -29,9 +32,9 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
     >
       {/* IDLE */}
       <Fade in={uploadState === 'IDLE'} unmountOnExit>
-        <Box sx={{ textAlign: 'center', py: 3 }}>
-          <CloudUploadIcon sx={{ fontSize: 56, color: 'grey.400', mb: 1 }} />
-          <Typography variant="body1" color="text.secondary">
+        <Box sx={{ textAlign: 'center', py: 4 }}>
+          <CloudUploadIcon sx={{ fontSize: 52, color: 'grey.300', mb: 1.5 }} />
+          <Typography variant="body1" sx={{ color: 'text.secondary' }}>
             Upload your document to begin
           </Typography>
         </Box>
@@ -39,9 +42,9 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
 
       {/* SELECTED */}
       <Fade in={uploadState === 'SELECTED'} unmountOnExit>
-        <Box sx={{ textAlign: 'center', py: 3 }}>
-          <DescriptionIcon sx={{ fontSize: 48, color: 'primary.main', mb: 1 }} />
-          <Typography variant="body1" color="text.secondary">
+        <Box sx={{ textAlign: 'center', py: 4 }}>
+          <DescriptionIcon sx={{ fontSize: 48, color: 'primary.main', mb: 1.5 }} />
+          <Typography variant="body1" sx={{ color: 'text.primary', fontWeight: 500 }}>
             Ready to submit — review your file
           </Typography>
         </Box>
@@ -49,22 +52,30 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
 
       {/* UPLOADING */}
       <Fade in={uploadState === 'UPLOADING'} unmountOnExit>
-        <Box sx={{ py: 3 }}>
-          <Typography variant="body1" gutterBottom>
+        <Box sx={{ py: 4 }}>
+          <Typography variant="body1" sx={{ mb: 2, fontWeight: 500 }}>
             {scanMessage || 'Uploading your document…'}
           </Typography>
-          <LinearProgress />
+          <LinearProgress
+            sx={{
+              '& .MuiLinearProgress-bar': { bgcolor: 'primary.main' },
+            }}
+          />
         </Box>
       </Fade>
 
       {/* SCANNING */}
       <Fade in={uploadState === 'SCANNING'} unmountOnExit>
-        <Box sx={{ textAlign: 'center', py: 3 }}>
-          <CircularProgress size={48} sx={{ mb: 1.5 }} />
-          <Typography variant="body1">
+        <Box sx={{ textAlign: 'center', py: 4 }}>
+          <CircularProgress
+            size={52}
+            thickness={3}
+            sx={{ color: 'primary.main', mb: 2 }}
+          />
+          <Typography variant="body1" sx={{ fontWeight: 500 }}>
             {scanMessage || 'Scanning document…'}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
             Verifying content…
           </Typography>
         </Box>
@@ -87,16 +98,38 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
       {/* ERROR */}
       <Fade in={uploadState === 'ERROR'} unmountOnExit>
         <Box sx={{ py: 2 }}>
-          <Alert
-            severity="error"
-            action={
-              <Button color="inherit" size="small" onClick={retry}>
-                Retry
-              </Button>
-            }
+          <Card
+            elevation={0}
+            sx={{
+              border: '1px solid',
+              borderColor: 'error.main',
+              borderLeft: '4px solid',
+              borderLeftColor: 'error.main',
+              bgcolor: 'error.light',
+            }}
           >
-            {error || 'Something went wrong. Please try again.'}
-          </Alert>
+            <CardContent sx={{ p: 3, '&:last-child': { pb: 3 } }}>
+              <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1.5 }}>
+                <ErrorOutlineIcon color="error" sx={{ fontSize: 28 }} />
+                <Typography variant="h6" sx={{ color: 'error.main' }}>
+                  Something went wrong
+                </Typography>
+              </Stack>
+              <Typography variant="body2" sx={{ color: 'text.secondary', ml: 5.5, mb: 2 }}>
+                {error || 'Please try again.'}
+              </Typography>
+              <Box sx={{ ml: 5.5 }}>
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={retry}
+                  sx={{ borderRadius: 0 }}
+                >
+                  Retry
+                </Button>
+              </Box>
+            </CardContent>
+          </Card>
         </Box>
       </Fade>
     </Box>

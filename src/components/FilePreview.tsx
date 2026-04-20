@@ -27,21 +27,38 @@ export default function FilePreview({ file, onRemove, disabled = false }: FilePr
         display: 'flex',
         alignItems: 'center',
         gap: 1.5,
-        p: 1.5,
-        border: '1px solid',
-        borderColor: 'grey.300',
-        borderRadius: 1,
-        bgcolor: 'grey.50',
+        p: 2,
+        border: '2px solid',
+        borderColor: 'primary.main',
+        borderRadius: 0,
+        bgcolor: 'rgba(255, 184, 0, 0.04)',
       }}
     >
       {getFileIcon(file.type)}
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body2" noWrap>
+        <Typography variant="body2" sx={{ fontWeight: 500 }} noWrap>
           {file.name}
         </Typography>
-        <Chip label={formatFileSize(file.size)} size="small" variant="outlined" />
+        <Chip
+          label={formatFileSize(file.size)}
+          size="small"
+          sx={{
+            mt: 0.5,
+            bgcolor: 'grey.100',
+            fontWeight: 500,
+            fontSize: '0.75rem',
+          }}
+        />
       </Box>
-      <IconButton size="small" onClick={onRemove} disabled={disabled} aria-label="Remove file">
+      <IconButton
+        size="small"
+        onClick={onRemove}
+        disabled={disabled}
+        aria-label="Remove file"
+        sx={{
+          '&:hover': { color: 'error.main' },
+        }}
+      >
         <CloseIcon fontSize="small" />
       </IconButton>
     </Box>

@@ -1,4 +1,5 @@
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
@@ -34,24 +35,28 @@ function renderExtractedData(data: Record<string, unknown>) {
 export default function SuccessCard({ result }: SuccessCardProps) {
   return (
     <Card
+      elevation={0}
       sx={{
-        borderLeft: 4,
+        border: '1px solid',
         borderColor: 'success.main',
+        borderLeft: '4px solid',
+        borderLeftColor: 'success.main',
         bgcolor: 'success.light',
-        opacity: 0.95,
       }}
     >
-      <CardContent>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          <CheckCircleIcon color="success" />
-          <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+      <CardContent sx={{ p: 3, '&:last-child': { pb: 3 } }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1 }}>
+          <CheckCircleIcon color="success" sx={{ fontSize: 28 }} />
+          <Typography variant="h6" sx={{ color: 'success.main' }}>
             Document Verified Successfully
           </Typography>
         </Stack>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', ml: 5.5 }}>
           {getDocTypeLabel(result.docType)}
         </Typography>
-        {result.extractedData && renderExtractedData(result.extractedData)}
+        {result.extractedData && (
+          <Box sx={{ ml: 5.5 }}>{renderExtractedData(result.extractedData)}</Box>
+        )}
       </CardContent>
     </Card>
   );

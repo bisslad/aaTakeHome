@@ -1,3 +1,4 @@
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
@@ -5,6 +6,8 @@ import type { UseDocumentUploadReturn } from '../hooks/useDocumentUpload';
 import DocumentTypeSelector from './DocumentTypeSelector';
 import DropZone from './DropZone';
 import FilePreview from './FilePreview';
+import StatusPanel from './StatusPanel';
+import StepCard from './StepCard';
 
 interface UploadFormProps {
   upload: UseDocumentUploadReturn;
@@ -26,57 +29,105 @@ export default function UploadForm({ upload }: UploadFormProps) {
   const isCompleted =
     uploadState === 'SUCCESS' || uploadState === 'REJECTED' || uploadState === 'ERROR';
 
+  // Step 1 is always visible
+  const showStep2 = docType !== null;
+  // Step 3 (status) shown during processing or after completion
+  const showStep3 = isProcessing || isCompleted;
+
   return (
-    <Stack spacing={3}>
-      {/* Document type selector */}
-      <DocumentTypeSelector
-        value={docType}
-        onChange={setDocType}
-        disabled={isProcessing}
-      />
-
-      {/* Drop zone — shown when no file selected or in idle state */}
-      {uploadState === 'IDLE' || (!file && !isProcessing) ? (
-        <DropZone onFileSelected={selectFile} disabled={isProcessing} />
-      ) : null}
-
-      {/* File preview — shown when a file is selected */}
-      {file && (
-        <FilePreview
-          file={file}
-          onRemove={removeFile}
+    <Stack spacing={0}>
+      {/* Step 1: Document type */}
+      <StepCard
+        visible
+        question="What type of document are you uploading?"
+        subtitle="Select the document category that matches your upload"
+      >
+        <DocumentTypeSelector
+          value={docType}
+          onChange={setDocType}
           disabled={isProcessing}
         />
-      )}
+      </StepCard>
 
-      {/* Action buttons */}
-      <Box sx={{ display: 'flex', gap: 2 }}>
-        {/* Submit */}
-        {(uploadState === 'SELECTED') && (
-          <Button
-            variant="contained"
-            onClick={submit}
-            disabled={!file || !docType}
-            fullWidth
-          >
-            Submit Document
-          </Button>
+      {/* Step 2: File upload */}
+      <StepCard
+        visible={showStep2 && !showStep3}
+        question="Upload your document"
+        subtitle="Drag and drop your file or click to browse"
+      >
+        {!file ? (
+          <DropZone onFileSelected={selectFile} disabled={isProcessing} />
+        ) : (
+          <Stack spacing={2.5}>
+            <FilePreview
+              file={file}
+              onRemove={removeFile}
+              disabled={isProcessing}
+            />
+            {uploadState === 'SELECTED' && (
+              <Button
+                variant="contained"
+                onClick={submit}
+                disabled={!file || !docType}
+                endIcon={<ArrowForwardIcon />}
+                fullWidth
+                size="large"
+              >
+                Submit Document
+              </Button>
+            )}
+          </Stack>
         )}
+      </StepCard>
+
+      {/* Step 3: Processing / Result */}
+      <StepCard
+        visible={showStep3}
+        question={
+          isProcessing
+            ? 'Verifying your document…'
+            : uploadState === 'SUCCESS'
+              ? 'Verification complete'
+              : uploadState === 'REJECTED'
+                ? 'Verification result'
+                : 'Something went wrong'
+        }
+      >
+        <StatusPanel upload={upload} />
 
         {/* Cancel during processing */}
         {isProcessing && (
-          <Button variant="outlined" color="warning" onClick={removeFile} fullWidth>
-            Cancel
-          </Button>
+          <Box sx={{ mt: 2 }}>
+            <Button
+              variant="outlined"
+              onClick={removeFile}
+              fullWidth
+              sx={{
+                borderColor: 'grey.300',
+                color: 'text.secondary',
+                '&:hover': { borderColor: 'grey.400', bgcolor: 'grey.50' },
+              }}
+            >
+              Cancel
+            </Button>
+          </Box>
         )}
 
         {/* Upload another after completion */}
         {isCompleted && (
-          <Button variant="contained" onClick={reset} fullWidth>
-            Upload Another Document
-          </Button>
+          <Box sx={{ mt: 2 }}>
+            <Button
+              variant="contained"
+              onClick={reset}
+              endIcon={<ArrowForwardIcon />}
+              fullWidth
+              size="large"
+            >
+              Upload Another Document
+            </Button>
+          </Box>
         )}
-      </Box>
+      </StepCard>
     </Stack>
   );
 }
