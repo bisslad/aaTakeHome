@@ -29,23 +29,11 @@ export default function Header() {
         {/* AA Logo */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <Box
-            sx={{
-              bgcolor: 'primary.main',
-              borderRadius: '50%',
-              width: 36,
-              height: 36,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Typography
-              variant="body1"
-              sx={{ fontWeight: 800, color: '#2D2D2D', fontSize: '0.85rem', lineHeight: 1 }}
-            >
-              AA
-            </Typography>
-          </Box>
+            component="img"
+            src="/assets/logo.svg"
+            alt="AA"
+            sx={{ height: 36, width: 36, display: 'block' }}
+          />
           <Typography
             variant="body2"
             sx={{ color: '#FFFFFF', fontWeight: 500, display: { xs: 'none', sm: 'block' } }}

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { submitDocumentForOcr } from '../services/mockOcrService';
 import type { DocumentType, OcrResult, OcrServiceError, ProgressCallback, UploadPhase, UploadState } from '../types/ocr';
+import { mapErrorCodeToMessage } from '../utils/reasonMapping';
 
 const SCAN_MESSAGES: Record<UploadPhase, string> = {
   UPLOAD_START: 'Uploading document…',
@@ -139,7 +140,7 @@ export function useDocumentUpload(docType: DocumentType, options: UseDocumentUpl
       if (err instanceof DOMException && err.name === 'AbortError') return;
 
       const serviceError = err as OcrServiceError;
-      setError(serviceError.message || 'Something went wrong. Please try again.');
+      setError(mapErrorCodeToMessage(serviceError.code));
       setUploadState('ERROR');
       onCompleteRef.current?.({
         docType: submittedDocType,

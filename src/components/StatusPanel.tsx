@@ -79,6 +79,16 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
       <Fade in={uploadState === 'REJECTED'} unmountOnExit>
         <Box sx={{ py: 2 }}>
           {result?.reason && <RejectionCard reason={result.reason} />}
+          <Box sx={{ ml: 5.5, mt: 2 }}>
+            <Button
+              variant="contained"
+              size="small"
+              onClick={retry}
+              sx={{ borderRadius: 0 }}
+            >
+              Try Again
+            </Button>
+          </Box>
         </Box>
       </Fade>
 

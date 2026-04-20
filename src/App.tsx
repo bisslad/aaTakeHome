@@ -1,4 +1,5 @@
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
+import SendIcon from '@mui/icons-material/Send';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -89,13 +90,25 @@ export default function App() {
                   ) : null,
                 )}
               </List>
-              <Box sx={{ mt: 3 }}>
+              <Box sx={{ mt: 3, display: 'flex', gap: 2 }}>
                 <Button
-                  variant="outlined"
+                  variant="contained"
+                  color="secondary"
                   onClick={handleStartOver}
                   startIcon={<RestartAltIcon />}
+                  size="large"
+                  fullWidth
                 >
                   Start Over
+                </Button>
+                <Button
+                  variant="contained"
+                  color="primary"
+                  startIcon={<SendIcon />}
+                  size="large"
+                  fullWidth
+                >
+                  Submit
                 </Button>
               </Box>
             </Box>

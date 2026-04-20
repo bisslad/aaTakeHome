@@ -10,3 +10,16 @@ const REASON_MAP: Record<string, string> = {
 export function mapReasonToMessage(code: string): string {
   return REASON_MAP[code] ?? 'An unknown error occurred. Please try again.';
 }
+const ERROR_CODE_MAP: Record<string, string> = {
+  OCR_SERVICE_UNAVAILABLE:
+    'Our verification service is temporarily unavailable. Please try again.',
+  TIMEOUT:
+    'The request timed out. Please check your connection and try again.',
+  INVALID_FILE:
+    'This file could not be processed. Please try a different file.',
+};
+
+export function mapErrorCodeToMessage(code: string | undefined): string {
+  if (!code) return 'Something went wrong. Please try again.';
+  return ERROR_CODE_MAP[code] ?? 'Something went wrong. Please try again.';
+}
