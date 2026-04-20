@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Commands
 
@@ -165,13 +165,13 @@ npm test              # single run
 npm run test:watch    # watch mode
 ```
 
-## Future Improvements
+## Future Improvements / If I had more time
 
-- **E2E tests** — Playwright or Cypress covering the full upload journey end-to-end
-- **Error boundary** — React error boundary wrapping the upload portal for graceful crash recovery
-- **Real API integration** — swap `mockOcrService` for an actual OCR endpoint
-- **File thumbnails** — PDF page preview or image thumbnail before submission
-
-## Environment Variables
-
-See `.env.example`. No external API keys are required — all OCR services are mocked locally.
+- **Better display of core upload progress** — A more granular way of displaying the upload and scan progress to the user would be beneficial, making better use of the progress events.
+- **Extract text strings into external file** — Maintaining UI strings in a separate json file has numerous benefits, such as translation or localisation support etc.
+- **Better integration with established design system / UI library** — Although efforts have been made to adhere closely to the brand identity of the AA, there are some divergences that could be addressed
+- **E2E tests** — Playwright or Cypress covering the full upload journey end-to-end.
+- **Error boundary** — React error boundary wrapping the upload portal for graceful crash recovery.
+- **File thumbnails** — PDF page preview or image thumbnail before submission would be a nice to have and good feedback to the user. 
+- **Upload to tmp directory** — The solution as provided only simulates retries. Uploading to a tmp dir for successfully uploaded docs would be a better way of handling this.
+- **Adding config numbers to an external file** — Make configuration parametric or otherwise more flexible, such as for testing purposes to pass in different variabel values to simulate different scenarios.
