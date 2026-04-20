@@ -24,13 +24,12 @@ export interface UseDocumentUploadOptions {
 export interface UseDocumentUploadReturn {
   uploadState: UploadState;
   file: File | null;
-  docType: DocumentType | null;
+  docType: DocumentType;
   result: OcrResult | null;
   error: string | null;
   scanMessage: string;
   progress: number;
   selectFile: (file: File) => void;
-  setDocType: (type: DocumentType) => void;
   removeFile: () => void;
   submit: () => void;
   retry: () => void;
@@ -38,10 +37,9 @@ export interface UseDocumentUploadReturn {
   cancel: () => void;
 }
 
-export function useDocumentUpload(options: UseDocumentUploadOptions = {}): UseDocumentUploadReturn {
+export function useDocumentUpload(docType: DocumentType, options: UseDocumentUploadOptions = {}): UseDocumentUploadReturn {
   const [uploadState, setUploadState] = useState<UploadState>('IDLE');
   const [file, setFile] = useState<File | null>(null);
-  const [docType, setDocTypeState] = useState<DocumentType | null>(null);
   const [result, setResult] = useState<OcrResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [scanMessage, setScanMessage] = useState<string>('');
@@ -57,10 +55,6 @@ export function useDocumentUpload(options: UseDocumentUploadOptions = {}): UseDo
     setError(null);
     setProgress(0);
     setUploadState('SELECTED');
-  }, []);
-
-  const setDocType = useCallback((type: DocumentType) => {
-    setDocTypeState(type);
   }, []);
 
   const cancelInFlight = useCallback(() => {
@@ -81,7 +75,6 @@ export function useDocumentUpload(options: UseDocumentUploadOptions = {}): UseDo
   const reset = useCallback(() => {
     cancelInFlight();
     setFile(null);
-    setDocTypeState(null);
     setResult(null);
     setError(null);
     setScanMessage('');
@@ -178,7 +171,6 @@ export function useDocumentUpload(options: UseDocumentUploadOptions = {}): UseDo
     scanMessage,
     progress,
     selectFile,
-    setDocType,
     removeFile,
     submit,
     retry,

@@ -5,7 +5,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import CircularProgress from '@mui/material/CircularProgress';
 import Fade from '@mui/material/Fade';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
@@ -50,11 +49,11 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
         </Box>
       </Fade>
 
-      {/* UPLOADING */}
-      <Fade in={uploadState === 'UPLOADING'} unmountOnExit>
+      {/* PROCESSING (upload + scan) */}
+      <Fade in={uploadState === 'UPLOADING' || uploadState === 'SCANNING'} unmountOnExit>
         <Box sx={{ py: 4 }}>
           <Typography variant="body1" sx={{ mb: 2, fontWeight: 500 }}>
-            {scanMessage || 'Uploading your document…'}
+            {scanMessage || 'Processing your document…'}
           </Typography>
           <LinearProgress
             variant="determinate"
@@ -64,25 +63,6 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
             }}
           />
           <Typography variant="caption" sx={{ color: 'text.secondary', mt: 0.5, display: 'block' }}>
-            {progress}% complete
-          </Typography>
-        </Box>
-      </Fade>
-
-      {/* SCANNING */}
-      <Fade in={uploadState === 'SCANNING'} unmountOnExit>
-        <Box sx={{ textAlign: 'center', py: 4 }}>
-          <CircularProgress
-            variant="determinate"
-            value={progress}
-            size={52}
-            thickness={3}
-            sx={{ color: 'primary.main', mb: 2 }}
-          />
-          <Typography variant="body1" sx={{ fontWeight: 500 }}>
-            {scanMessage || 'Scanning document…'}
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
             {progress}% complete
           </Typography>
         </Box>

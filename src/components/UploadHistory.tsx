@@ -1,9 +1,11 @@
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import DeleteIcon from '@mui/icons-material/Delete';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
+import IconButton from '@mui/material/IconButton';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -14,6 +16,7 @@ import { getDocTypeLabel } from '../utils/docTypeLabels';
 interface UploadHistoryProps {
   entries: HistoryEntry[];
   isAtLimit: boolean;
+  onRemove: (id: string) => void;
 }
 
 function getOutcomeChip(status: HistoryEntry['status']) {
@@ -55,7 +58,7 @@ function formatTimestamp(ts: number): string {
   return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-export default function UploadHistory({ entries, isAtLimit }: UploadHistoryProps) {
+export default function UploadHistory({ entries, isAtLimit, onRemove }: UploadHistoryProps) {
   if (entries.length === 0) return null;
 
   return (
@@ -99,6 +102,14 @@ export default function UploadHistory({ entries, isAtLimit }: UploadHistoryProps
             >
               {formatTimestamp(entry.timestamp)}
             </Typography>
+            <IconButton
+              size="small"
+              onClick={() => onRemove(entry.id)}
+              aria-label={`Remove ${entry.fileName}`}
+              sx={{ color: 'text.disabled', '&:hover': { color: 'error.main' } }}
+            >
+              <DeleteIcon fontSize="small" />
+            </IconButton>
           </Paper>
         ))}
       </Stack>

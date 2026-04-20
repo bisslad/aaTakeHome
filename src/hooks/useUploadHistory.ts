@@ -24,6 +24,7 @@ function loadFromSession(): HistoryState {
 export interface UseUploadHistoryReturn {
   entries: HistoryEntry[];
   addEntry: (entry: Omit<HistoryEntry, 'id' | 'timestamp'>) => void;
+  removeEntry: (id: string) => void;
   clearHistory: () => void;
   isAtLimit: boolean;
 }
@@ -45,6 +46,10 @@ export function useUploadHistory(): UseUploadHistoryReturn {
     dispatch({ type: 'ADD_ENTRY', payload: entry });
   };
 
+  const removeEntry = (id: string) => {
+    dispatch({ type: 'REMOVE_ENTRY', payload: id });
+  };
+
   const clearHistory = () => {
     dispatch({ type: 'CLEAR_HISTORY' });
   };
@@ -52,6 +57,7 @@ export function useUploadHistory(): UseUploadHistoryReturn {
   return {
     entries: state.entries,
     addEntry,
+    removeEntry,
     clearHistory,
     isAtLimit: state.entries.length >= MAX_ENTRIES,
   };

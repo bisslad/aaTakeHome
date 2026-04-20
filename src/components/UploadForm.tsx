@@ -3,7 +3,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import type { UseDocumentUploadReturn } from '../hooks/useDocumentUpload';
-import DocumentTypeSelector from './DocumentTypeSelector';
 import DropZone from './DropZone';
 import FilePreview from './FilePreview';
 import StatusPanel from './StatusPanel';
@@ -11,19 +10,17 @@ import StepCard from './StepCard';
 
 interface UploadFormProps {
   upload: UseDocumentUploadReturn;
-  isAtLimit?: boolean;
+  onContinue?: () => void;
+  continueLabel?: string;
 }
 
-export default function UploadForm({ upload, isAtLimit = false }: UploadFormProps) {
+export default function UploadForm({ upload, onContinue, continueLabel = 'Continue to next document' }: UploadFormProps) {
   const {
     uploadState,
     file,
-    docType,
     selectFile,
-    setDocType,
     removeFile,
     submit,
-    reset,
     cancel,
   } = upload;
 
@@ -31,34 +28,18 @@ export default function UploadForm({ upload, isAtLimit = false }: UploadFormProp
   const isCompleted =
     uploadState === 'SUCCESS' || uploadState === 'REJECTED' || uploadState === 'ERROR';
 
-  // Step 1 is always visible
-  const showStep2 = docType !== null;
-  // Step 3 (status) shown during processing or after completion
-  const showStep3 = isProcessing || isCompleted;
+  const showStep2 = isProcessing || isCompleted;
 
   return (
     <Stack spacing={0}>
-      {/* Step 1: Document type */}
+      {/* Step 1: File upload */}
       <StepCard
-        visible
-        question="What type of document are you uploading?"
-        subtitle="Select the document category that matches your upload"
-      >
-        <DocumentTypeSelector
-          value={docType}
-          onChange={setDocType}
-          disabled={isProcessing || isAtLimit}
-        />
-      </StepCard>
-
-      {/* Step 2: File upload */}
-      <StepCard
-        visible={showStep2 && !showStep3}
+        visible={!showStep2}
         question="Upload your document"
         subtitle="Drag and drop your file or click to browse"
       >
         {!file ? (
-          <DropZone onFileSelected={selectFile} disabled={isProcessing || isAtLimit} />
+          <DropZone onFileSelected={selectFile} disabled={isProcessing} />
         ) : (
           <Stack spacing={2.5}>
             <FilePreview
@@ -70,7 +51,7 @@ export default function UploadForm({ upload, isAtLimit = false }: UploadFormProp
               <Button
                 variant="contained"
                 onClick={submit}
-                disabled={!file || !docType}
+                disabled={!file}
                 endIcon={<ArrowForwardIcon />}
                 fullWidth
                 size="large"
@@ -82,9 +63,9 @@ export default function UploadForm({ upload, isAtLimit = false }: UploadFormProp
         )}
       </StepCard>
 
-      {/* Step 3: Processing / Result */}
+      {/* Step 2: Processing / Result */}
       <StepCard
-        visible={showStep3}
+        visible={showStep2}
         question={
           isProcessing
             ? 'Verifying your document…'
@@ -115,17 +96,17 @@ export default function UploadForm({ upload, isAtLimit = false }: UploadFormProp
           </Box>
         )}
 
-        {/* Upload another after completion */}
-        {isCompleted && !isAtLimit && (
+        {/* Continue after successful verification */}
+        {uploadState === 'SUCCESS' && onContinue && (
           <Box sx={{ mt: 2 }}>
             <Button
               variant="contained"
-              onClick={reset}
+              onClick={onContinue}
               endIcon={<ArrowForwardIcon />}
               fullWidth
               size="large"
             >
-              Upload Another Document
+              {continueLabel}
             </Button>
           </Box>
         )}

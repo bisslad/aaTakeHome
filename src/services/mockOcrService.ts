@@ -149,10 +149,10 @@ export async function submitDocumentForOcr(
   // --- Phase 1: Upload delay ---
   onProgress?.('UPLOAD_START', 0);
   await delay(randomBetween(UPLOAD_DELAY_MIN_MS, UPLOAD_DELAY_MAX_MS), signal);
-  onProgress?.('UPLOAD_COMPLETE', 40);
+  onProgress?.('UPLOAD_COMPLETE', 35);
 
   // --- Phase 2: Scanning / OCR processing ---
-  onProgress?.('SCAN_START', 50);
+  onProgress?.('SCAN_START', 40);
   const isSuccess = Math.random() < SUCCESS_RATE;
 
   if (isSuccess) {
