@@ -1,7 +1,23 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { DocumentType } from '../types/ocr';
 
 export const JOURNEY_STAGES: DocumentType[] = ['NCB', 'GAP_COVER', 'POLICY_SCHEDULE'];
+
+const JOURNEY_STORAGE_KEY = 'aa-upload-journey';
+
+function loadStageIndex(): number {
+  try {
+    const raw = sessionStorage.getItem(JOURNEY_STORAGE_KEY);
+    if (raw === null) return 0;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed === 'number' && parsed >= 0 && parsed <= JOURNEY_STAGES.length) {
+      return parsed;
+    }
+  } catch {
+    // Corrupted data — start fresh
+  }
+  return 0;
+}
 
 export interface UseUploadJourneyReturn {
   currentStageIndex: number;
@@ -12,7 +28,11 @@ export interface UseUploadJourneyReturn {
 }
 
 export function useUploadJourney(): UseUploadJourneyReturn {
-  const [currentStageIndex, setCurrentStageIndex] = useState(0);
+  const [currentStageIndex, setCurrentStageIndex] = useState<number>(loadStageIndex);
+
+  useEffect(() => {
+    sessionStorage.setItem(JOURNEY_STORAGE_KEY, JSON.stringify(currentStageIndex));
+  }, [currentStageIndex]);
 
   const isJourneyComplete = currentStageIndex >= JOURNEY_STAGES.length;
   const currentDocType = isJourneyComplete ? null : JOURNEY_STAGES[currentStageIndex];
@@ -25,6 +45,7 @@ export function useUploadJourney(): UseUploadJourneyReturn {
   }, []);
 
   const resetJourney = useCallback(() => {
+    sessionStorage.removeItem(JOURNEY_STORAGE_KEY);
     setCurrentStageIndex(0);
   }, []);
 

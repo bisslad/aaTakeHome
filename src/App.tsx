@@ -34,6 +34,7 @@ export default function App() {
   const completedSteps = JOURNEY_STAGES.map((_, i) => journey.currentStageIndex > i);
 
   const handleContinue = () => {
+    if (upload.uploadState !== 'SUCCESS') return;
     upload.reset();
     journey.advanceStage();
   };
