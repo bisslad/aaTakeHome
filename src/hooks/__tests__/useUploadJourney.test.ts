@@ -107,3 +107,32 @@ describe('useUploadJourney – derived state', () => {
     expect(result.current.currentDocType).toBeNull();
   });
 });
+
+describe('useUploadJourney – goBackStage', () => {
+  it('decrements currentStageIndex by 1', () => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(2));
+    const { result } = renderHook(() => useUploadJourney());
+    act(() => result.current.goBackStage());
+    expect(result.current.currentStageIndex).toBe(1);
+  });
+
+  it('does not go below 0 (lower bound)', () => {
+    const { result } = renderHook(() => useUploadJourney());
+    act(() => result.current.goBackStage());
+    expect(result.current.currentStageIndex).toBe(0);
+  });
+
+  it('writes the decremented index to sessionStorage', () => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(2));
+    const { result } = renderHook(() => useUploadJourney());
+    act(() => result.current.goBackStage());
+    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!)).toBe(1);
+  });
+
+  it('updates currentDocType to the previous stage', () => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(2));
+    const { result } = renderHook(() => useUploadJourney());
+    act(() => result.current.goBackStage());
+    expect(result.current.currentDocType).toBe(JOURNEY_STAGES[1]);
+  });
+});

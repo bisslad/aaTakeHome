@@ -24,6 +24,7 @@ export interface UseUploadJourneyReturn {
   currentDocType: DocumentType | null;
   isJourneyComplete: boolean;
   advanceStage: () => void;
+  goBackStage: () => void;
   resetJourney: () => void;
 }
 
@@ -44,6 +45,10 @@ export function useUploadJourney(): UseUploadJourneyReturn {
     });
   }, []);
 
+  const goBackStage = useCallback(() => {
+    setCurrentStageIndex((prev) => Math.max(0, prev - 1));
+  }, []);
+
   const resetJourney = useCallback(() => {
     sessionStorage.removeItem(JOURNEY_STORAGE_KEY);
     setCurrentStageIndex(0);
@@ -54,6 +59,7 @@ export function useUploadJourney(): UseUploadJourneyReturn {
     currentDocType,
     isJourneyComplete,
     advanceStage,
+    goBackStage,
     resetJourney,
   };
 }

@@ -1,3 +1,4 @@
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import SendIcon from '@mui/icons-material/Send';
 import Alert from '@mui/material/Alert';
@@ -37,6 +38,11 @@ export default function App() {
     if (upload.uploadState !== 'SUCCESS') return;
     upload.reset();
     journey.advanceStage();
+  };
+
+  const handleGoBack = () => {
+    upload.reset();
+    journey.goBackStage();
   };
 
   const handleStartOver = () => {
@@ -134,6 +140,25 @@ export default function App() {
                     : 'Complete upload'
                 }
               />
+
+              {journey.currentStageIndex > 0 && (
+                <Box sx={{ mt: 2 }}>
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    size="large"
+                    startIcon={<ArrowBackIcon />}
+                    onClick={handleGoBack}
+                    disabled={
+                      upload.uploadState === 'UPLOADING' ||
+                      upload.uploadState === 'SCANNING'
+                    }
+                    fullWidth
+                  >
+                    Go Back
+                  </Button>
+                </Box>
+              )}
             </Box>
           )}
 
