@@ -15,7 +15,7 @@ A customer-facing document upload portal for AA Ireland's motor insurance journe
 ## Quick Start
 
 ```bash
-npm install
+npm install (requires node v22+)
 npm run dev
 ```
 
