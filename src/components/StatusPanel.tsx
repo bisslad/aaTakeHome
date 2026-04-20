@@ -18,7 +18,7 @@ interface StatusPanelProps {
   upload: UseDocumentUploadReturn;
 }
 
-export default function StatusPanel({ upload }: StatusPanelProps) {
+export default function StatusPanel({ upload }: Readonly<StatusPanelProps>) {
   const { uploadState, result, error, scanMessage, progress, retry } = upload;
 
   return (

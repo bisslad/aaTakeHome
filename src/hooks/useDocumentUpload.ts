@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { submitDocumentForOcr } from '../services/mockOcrService';
 import type { DocumentType, OcrResult, OcrServiceError, ProgressCallback, UploadPhase, UploadState } from '../types/ocr';
 import { mapErrorCodeToMessage } from '../utils/reasonMapping';
@@ -48,7 +48,9 @@ export function useDocumentUpload(docType: DocumentType, options: UseDocumentUpl
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const onCompleteRef = useRef(options.onComplete);
-  onCompleteRef.current = options.onComplete;
+  useEffect(() => {
+    onCompleteRef.current = options.onComplete;
+  }, [options.onComplete]);
 
   const selectFile = useCallback((f: File) => {
     setFile(f);
@@ -139,14 +141,14 @@ export function useDocumentUpload(docType: DocumentType, options: UseDocumentUpl
       if (controller.signal.aborted) return;
       if (err instanceof DOMException && err.name === 'AbortError') return;
 
-      const serviceError = err as OcrServiceError;
-      setError(mapErrorCodeToMessage(serviceError.code));
+      const code = (err as Partial<OcrServiceError>).code;
+      setError(mapErrorCodeToMessage(code));
       setUploadState('ERROR');
       onCompleteRef.current?.({
         docType: submittedDocType,
         fileName: submittedFile.name,
         status: 'error',
-        reason: serviceError.code,
+        reason: code,
       });
     }
   }, [cancelInFlight]);

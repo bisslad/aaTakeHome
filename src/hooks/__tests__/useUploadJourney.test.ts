@@ -60,14 +60,14 @@ describe('useUploadJourney – advanceStage', () => {
   it('writes the updated index to sessionStorage', () => {
     const { result } = renderHook(() => useUploadJourney());
     act(() => result.current.advanceStage());
-    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!)).toBe(1);
+    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null')).toBe(1);
   });
 
   it('does not advance past JOURNEY_STAGES.length', () => {
     const { result } = renderHook(() => useUploadJourney());
-    for (let i = 0; i < JOURNEY_STAGES.length + 5; i++) {
+    Array.from({ length: JOURNEY_STAGES.length + 5 }).forEach(() => {
       act(() => result.current.advanceStage());
-    }
+    });
     expect(result.current.currentStageIndex).toBe(JOURNEY_STAGES.length);
   });
 });
@@ -86,7 +86,7 @@ describe('useUploadJourney – resetJourney', () => {
     act(() => result.current.resetJourney());
     // removeItem runs first, then the sync useEffect writes "0" back —
     // a subsequent mount will correctly start at 0.
-    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!)).toBe(0);
+    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null')).toBe(0);
   });
 });
 
@@ -100,9 +100,9 @@ describe('useUploadJourney – derived state', () => {
 
   it('sets isJourneyComplete when all stages are done', () => {
     const { result } = renderHook(() => useUploadJourney());
-    for (let i = 0; i < JOURNEY_STAGES.length; i++) {
+    Array.from({ length: JOURNEY_STAGES.length }).forEach(() => {
       act(() => result.current.advanceStage());
-    }
+    });
     expect(result.current.isJourneyComplete).toBe(true);
     expect(result.current.currentDocType).toBeNull();
   });
@@ -126,7 +126,7 @@ describe('useUploadJourney – goBackStage', () => {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(2));
     const { result } = renderHook(() => useUploadJourney());
     act(() => result.current.goBackStage());
-    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!)).toBe(1);
+    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null')).toBe(1);
   });
 
   it('updates currentDocType to the previous stage', () => {

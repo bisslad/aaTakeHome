@@ -58,7 +58,7 @@ function formatTimestamp(ts: number): string {
   return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-export default function UploadHistory({ entries, isAtLimit, onRemove }: UploadHistoryProps) {
+export default function UploadHistory({ entries, isAtLimit, onRemove }: Readonly<UploadHistoryProps>) {
   if (entries.length === 0) return null;
 
   return (

@@ -63,4 +63,5 @@ export function useUploadHistory(): UseUploadHistoryReturn {
   };
 }
 
-export { MAX_ENTRIES, type DocumentType };
+export { MAX_ENTRIES };
+export type { DocumentType };

@@ -11,7 +11,7 @@ interface StepCardProps {
   children: ReactNode;
 }
 
-export default function StepCard({ visible, question, subtitle, children }: StepCardProps) {
+export default function StepCard({ visible, question, subtitle, children }: Readonly<StepCardProps>) {
   return (
     <Fade in={visible} timeout={400}>
       <Paper

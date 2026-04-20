@@ -10,7 +10,7 @@ interface DropZoneProps {
   disabled?: boolean;
 }
 
-export default function DropZone({ onFileSelected, disabled = false }: DropZoneProps) {
+export default function DropZone({ onFileSelected, disabled = false }: Readonly<DropZoneProps>) {
   const [isDragOver, setIsDragOver] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);

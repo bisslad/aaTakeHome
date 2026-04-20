@@ -15,7 +15,7 @@ interface UploadFormProps {
   disabled?: boolean;
 }
 
-export default function UploadForm({ upload, onContinue, continueLabel = 'Continue to next document', disabled = false }: UploadFormProps) {
+export default function UploadForm({ upload, onContinue, continueLabel = 'Continue to next document', disabled = false }: Readonly<UploadFormProps>) {
   const {
     uploadState,
     file,
@@ -29,55 +29,54 @@ export default function UploadForm({ upload, onContinue, continueLabel = 'Contin
   const isCompleted =
     uploadState === 'SUCCESS' || uploadState === 'REJECTED' || uploadState === 'ERROR';
 
-  const showStep2 = isProcessing || isCompleted;
+  const showStep1 = !isProcessing && !isCompleted;
+
+  function getStep2Heading(): string {
+    if (isProcessing) return 'Verifying your document…';
+    if (uploadState === 'SUCCESS') return 'Verification complete';
+    if (uploadState === 'REJECTED') return 'Verification result';
+    return 'Something went wrong';
+  }
 
   return (
     <Stack spacing={0}>
       <Box sx={{ position: 'relative' }}>
-      {/* Step 1: File upload */}
-      <StepCard
-        visible={!showStep2}
-        question="Upload your document"
-        subtitle="Drag and drop your file or click to browse"
-      >
-        {!file ? (
-          <DropZone onFileSelected={selectFile} disabled={isProcessing || disabled} />
-        ) : (
-          <Stack spacing={2.5}>
-            <FilePreview
-              file={file}
-              onRemove={removeFile}
-              disabled={isProcessing}
-            />
-            {uploadState === 'SELECTED' && (
-              <Button
-                variant="contained"
-                onClick={submit}
-                disabled={!file}
-                endIcon={<ArrowForwardIcon />}
-                fullWidth
-                size="large"
-              >
-                Submit Document
-              </Button>
-            )}
-          </Stack>
-        )}
-      </StepCard>
+        {/* Step 1: File upload */}
+        <StepCard
+          visible={showStep1}
+          question="Upload your document"
+          subtitle="Drag and drop your file or click to browse"
+        >
+          {file ? (
+            <Stack spacing={2.5}>
+              <FilePreview
+                file={file}
+                onRemove={removeFile}
+                disabled={isProcessing}
+              />
+              {uploadState === 'SELECTED' && (
+                <Button
+                  variant="contained"
+                  onClick={submit}
+                  disabled={!file}
+                  endIcon={<ArrowForwardIcon />}
+                  fullWidth
+                  size="large"
+                >
+                  Submit Document
+                </Button>
+              )}
+            </Stack>
+          ) : (
+            <DropZone onFileSelected={selectFile} disabled={isProcessing || disabled} />
+          )}
+        </StepCard>
 
-      {/* Step 2: Processing / Result */}
-      <StepCard
-        visible={showStep2}
-        question={
-          isProcessing
-            ? 'Verifying your document…'
-            : uploadState === 'SUCCESS'
-              ? 'Verification complete'
-              : uploadState === 'REJECTED'
-                ? 'Verification result'
-                : 'Something went wrong'
-        }
-      >
+        {/* Step 2: Processing / Result */}
+        <StepCard
+          visible={!showStep1}
+          question={getStep2Heading()}
+        >
         <StatusPanel upload={upload} />
 
         {/* Cancel during processing */}
