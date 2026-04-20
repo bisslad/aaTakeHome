@@ -11,9 +11,10 @@ import StepCard from './StepCard';
 
 interface UploadFormProps {
   upload: UseDocumentUploadReturn;
+  isAtLimit?: boolean;
 }
 
-export default function UploadForm({ upload }: UploadFormProps) {
+export default function UploadForm({ upload, isAtLimit = false }: UploadFormProps) {
   const {
     uploadState,
     file,
@@ -23,6 +24,7 @@ export default function UploadForm({ upload }: UploadFormProps) {
     removeFile,
     submit,
     reset,
+    cancel,
   } = upload;
 
   const isProcessing = uploadState === 'UPLOADING' || uploadState === 'SCANNING';
@@ -45,7 +47,7 @@ export default function UploadForm({ upload }: UploadFormProps) {
         <DocumentTypeSelector
           value={docType}
           onChange={setDocType}
-          disabled={isProcessing}
+          disabled={isProcessing || isAtLimit}
         />
       </StepCard>
 
@@ -56,7 +58,7 @@ export default function UploadForm({ upload }: UploadFormProps) {
         subtitle="Drag and drop your file or click to browse"
       >
         {!file ? (
-          <DropZone onFileSelected={selectFile} disabled={isProcessing} />
+          <DropZone onFileSelected={selectFile} disabled={isProcessing || isAtLimit} />
         ) : (
           <Stack spacing={2.5}>
             <FilePreview
@@ -100,7 +102,7 @@ export default function UploadForm({ upload }: UploadFormProps) {
           <Box sx={{ mt: 2 }}>
             <Button
               variant="outlined"
-              onClick={removeFile}
+              onClick={cancel}
               fullWidth
               sx={{
                 borderColor: 'grey.300',
@@ -114,7 +116,7 @@ export default function UploadForm({ upload }: UploadFormProps) {
         )}
 
         {/* Upload another after completion */}
-        {isCompleted && (
+        {isCompleted && !isAtLimit && (
           <Box sx={{ mt: 2 }}>
             <Button
               variant="contained"

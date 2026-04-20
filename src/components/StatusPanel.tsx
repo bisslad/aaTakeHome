@@ -19,7 +19,7 @@ interface StatusPanelProps {
 }
 
 export default function StatusPanel({ upload }: StatusPanelProps) {
-  const { uploadState, result, error, scanMessage, retry } = upload;
+  const { uploadState, result, error, scanMessage, progress, retry } = upload;
 
   return (
     <Box
@@ -57,10 +57,15 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
             {scanMessage || 'Uploading your document…'}
           </Typography>
           <LinearProgress
+            variant="determinate"
+            value={progress}
             sx={{
               '& .MuiLinearProgress-bar': { bgcolor: 'primary.main' },
             }}
           />
+          <Typography variant="caption" sx={{ color: 'text.secondary', mt: 0.5, display: 'block' }}>
+            {progress}% complete
+          </Typography>
         </Box>
       </Fade>
 
@@ -68,6 +73,8 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
       <Fade in={uploadState === 'SCANNING'} unmountOnExit>
         <Box sx={{ textAlign: 'center', py: 4 }}>
           <CircularProgress
+            variant="determinate"
+            value={progress}
             size={52}
             thickness={3}
             sx={{ color: 'primary.main', mb: 2 }}
@@ -76,7 +83,7 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
             {scanMessage || 'Scanning document…'}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
-            Verifying content…
+            {progress}% complete
           </Typography>
         </Box>
       </Fade>

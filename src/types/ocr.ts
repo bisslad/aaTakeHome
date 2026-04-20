@@ -21,3 +21,25 @@ export type UploadState =
   | 'SUCCESS'
   | 'REJECTED'
   | 'ERROR';
+
+// --- Task 5: Upload History ---
+
+export interface HistoryEntry {
+  id: string;
+  docType: DocumentType;
+  fileName: string;
+  status: 'verified' | 'rejected' | 'error';
+  reason?: string;
+  extractedData?: Record<string, unknown>;
+  timestamp: number;
+}
+
+// --- Task 6: Progress Callbacks ---
+
+export type UploadPhase =
+  | 'UPLOAD_START'
+  | 'UPLOAD_COMPLETE'
+  | 'SCAN_START'
+  | 'SCAN_COMPLETE';
+
+export type ProgressCallback = (phase: UploadPhase, percent: number) => void;

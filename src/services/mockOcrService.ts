@@ -1,4 +1,4 @@
-import type { DocumentType, OcrResult, OcrServiceError } from '../types/ocr';
+import type { DocumentType, OcrResult, OcrServiceError, ProgressCallback } from '../types/ocr';
 
 // ---------------------------------------------------------------------------
 // Configuration constants — adjust these to tune mock behaviour
@@ -36,8 +36,18 @@ function randomBetween(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function delay(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('Aborted', 'AbortError'));
+      return;
+    }
+    const timer = setTimeout(resolve, ms);
+    signal?.addEventListener('abort', () => {
+      clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    }, { once: true });
+  });
 }
 
 function createOcrServiceError(
@@ -118,27 +128,40 @@ function buildRejectionResult(docType: DocumentType): OcrResult {
  * @returns       A typed `OcrResult` indicating verified or rejected.
  * @throws        `OcrServiceError` on simulated network failure.
  */
+export interface SubmitOptions {
+  onProgress?: ProgressCallback;
+  signal?: AbortSignal;
+}
+
 export async function submitDocumentForOcr(
   _file: File,
   docType: DocumentType,
+  options: SubmitOptions = {},
 ): Promise<OcrResult> {
+  const { onProgress, signal } = options;
+
   // --- Phase 0: Check for simulated network error ---
   if (Math.random() < NETWORK_ERROR_RATE) {
-    await delay(NETWORK_TIMEOUT_MS);
+    await delay(NETWORK_TIMEOUT_MS, signal);
     throw createOcrServiceError('OCR_SERVICE_UNAVAILABLE', 'OCR_SERVICE_UNAVAILABLE');
   }
 
   // --- Phase 1: Upload delay ---
-  await delay(randomBetween(UPLOAD_DELAY_MIN_MS, UPLOAD_DELAY_MAX_MS));
+  onProgress?.('UPLOAD_START', 0);
+  await delay(randomBetween(UPLOAD_DELAY_MIN_MS, UPLOAD_DELAY_MAX_MS), signal);
+  onProgress?.('UPLOAD_COMPLETE', 40);
 
   // --- Phase 2: Scanning / OCR processing ---
+  onProgress?.('SCAN_START', 50);
   const isSuccess = Math.random() < SUCCESS_RATE;
 
   if (isSuccess) {
-    await delay(randomBetween(SCAN_DELAY_SUCCESS_MIN_MS, SCAN_DELAY_SUCCESS_MAX_MS));
+    await delay(randomBetween(SCAN_DELAY_SUCCESS_MIN_MS, SCAN_DELAY_SUCCESS_MAX_MS), signal);
+    onProgress?.('SCAN_COMPLETE', 100);
     return buildSuccessResult(docType);
   }
 
-  await delay(randomBetween(SCAN_DELAY_FAILURE_MIN_MS, SCAN_DELAY_FAILURE_MAX_MS));
+  await delay(randomBetween(SCAN_DELAY_FAILURE_MIN_MS, SCAN_DELAY_FAILURE_MAX_MS), signal);
+  onProgress?.('SCAN_COMPLETE', 100);
   return buildRejectionResult(docType);
 }

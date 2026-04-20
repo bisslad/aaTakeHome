@@ -7,7 +7,9 @@ import Footer from './components/Footer';
 import Header from './components/Header';
 import ProgressBar from './components/ProgressBar';
 import UploadForm from './components/UploadForm';
+import UploadHistory from './components/UploadHistory';
 import { useDocumentUpload } from './hooks/useDocumentUpload';
+import { useUploadHistory } from './hooks/useUploadHistory';
 import theme from './theme';
 
 function getStep(uploadState: string, docType: unknown, file: unknown): number {
@@ -25,7 +27,10 @@ function getStep(uploadState: string, docType: unknown, file: unknown): number {
 }
 
 export default function App() {
-  const upload = useDocumentUpload();
+  const history = useUploadHistory();
+  const upload = useDocumentUpload({
+    onComplete: (event) => history.addEntry(event),
+  });
   const currentStep = getStep(upload.uploadState, upload.docType, upload.file);
 
   return (
@@ -56,7 +61,10 @@ export default function App() {
           </Box>
 
           {/* Step-based upload flow */}
-          <UploadForm upload={upload} />
+          <UploadForm upload={upload} isAtLimit={history.isAtLimit} />
+
+          {/* Session upload history */}
+          <UploadHistory entries={history.entries} isAtLimit={history.isAtLimit} />
         </Container>
 
         <Footer />
