@@ -79,7 +79,7 @@ export default function App() {
             /* Completion screen */
             <Box>
               <Alert severity="success" sx={{ mb: 3 }}>
-                All documents have been successfully verified. Your quote discount has been applied.
+                All documents have been successfully verified.
               </Alert>
               <Typography variant="h5" sx={{ mb: 2, color: 'text.primary' }}>
                 Verified documents

@@ -23,15 +23,13 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
   return (
     <Box
       sx={{
-        minHeight: 100,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
+        position: 'relative',
+        minHeight: 220,
       }}
     >
       {/* IDLE */}
-      <Fade in={uploadState === 'IDLE'} unmountOnExit>
-        <Box sx={{ textAlign: 'center', py: 4 }}>
+      <Fade in={uploadState === 'IDLE'}>
+        <Box sx={{ textAlign: 'center', py: 4, ...(uploadState !== 'IDLE' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <CloudUploadIcon sx={{ fontSize: 52, color: 'grey.300', mb: 1.5 }} />
           <Typography variant="body1" sx={{ color: 'text.secondary' }}>
             Upload your document to begin
@@ -40,8 +38,8 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
       </Fade>
 
       {/* SELECTED */}
-      <Fade in={uploadState === 'SELECTED'} unmountOnExit>
-        <Box sx={{ textAlign: 'center', py: 4 }}>
+      <Fade in={uploadState === 'SELECTED'}>
+        <Box sx={{ textAlign: 'center', py: 4, ...(uploadState !== 'SELECTED' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <DescriptionIcon sx={{ fontSize: 48, color: 'primary.main', mb: 1.5 }} />
           <Typography variant="body1" sx={{ color: 'text.primary', fontWeight: 500 }}>
             Ready to submit — review your file
@@ -50,8 +48,8 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
       </Fade>
 
       {/* PROCESSING (upload + scan) */}
-      <Fade in={uploadState === 'UPLOADING' || uploadState === 'SCANNING'} unmountOnExit>
-        <Box sx={{ py: 4 }}>
+      <Fade in={uploadState === 'UPLOADING' || uploadState === 'SCANNING'}>
+        <Box sx={{ py: 4, ...(uploadState !== 'UPLOADING' && uploadState !== 'SCANNING' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <Typography variant="body1" sx={{ mb: 2, fontWeight: 500 }}>
             {scanMessage || 'Processing your document…'}
           </Typography>
@@ -69,15 +67,15 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
       </Fade>
 
       {/* SUCCESS */}
-      <Fade in={uploadState === 'SUCCESS'} unmountOnExit>
-        <Box sx={{ py: 2 }}>
+      <Fade in={uploadState === 'SUCCESS'}>
+        <Box sx={{ py: 2, ...(uploadState !== 'SUCCESS' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           {result && <SuccessCard result={result} />}
         </Box>
       </Fade>
 
       {/* REJECTED */}
-      <Fade in={uploadState === 'REJECTED'} unmountOnExit>
-        <Box sx={{ py: 2 }}>
+      <Fade in={uploadState === 'REJECTED'}>
+        <Box sx={{ py: 2, ...(uploadState !== 'REJECTED' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           {result?.reason && <RejectionCard reason={result.reason} />}
           <Box sx={{ ml: 5.5, mt: 2 }}>
             <Button
@@ -93,8 +91,8 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
       </Fade>
 
       {/* ERROR */}
-      <Fade in={uploadState === 'ERROR'} unmountOnExit>
-        <Box sx={{ py: 2 }}>
+      <Fade in={uploadState === 'ERROR'}>
+        <Box sx={{ py: 2, ...(uploadState !== 'ERROR' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <Card
             elevation={0}
             sx={{

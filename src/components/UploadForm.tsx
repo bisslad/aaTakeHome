@@ -33,6 +33,7 @@ export default function UploadForm({ upload, onContinue, continueLabel = 'Contin
 
   return (
     <Stack spacing={0}>
+      <Box sx={{ position: 'relative' }}>
       {/* Step 1: File upload */}
       <StepCard
         visible={!showStep2}
@@ -112,6 +113,7 @@ export default function UploadForm({ upload, onContinue, continueLabel = 'Contin
           </Box>
         )}
       </StepCard>
+      </Box>
     </Stack>
   );
 }

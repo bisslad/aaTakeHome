@@ -13,7 +13,7 @@ interface StepCardProps {
 
 export default function StepCard({ visible, question, subtitle, children }: StepCardProps) {
   return (
-    <Fade in={visible} timeout={400} unmountOnExit>
+    <Fade in={visible} timeout={400}>
       <Paper
         elevation={0}
         sx={{
@@ -21,6 +21,11 @@ export default function StepCard({ visible, question, subtitle, children }: Step
           border: '1px solid',
           borderColor: 'grey.200',
           mb: 2,
+          ...(!visible && {
+            position: 'absolute',
+            visibility: 'hidden',
+            pointerEvents: 'none',
+          }),
         }}
       >
         <Box sx={{ mb: 3 }}>
