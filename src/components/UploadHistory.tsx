@@ -1,5 +1,5 @@
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import DeleteIcon from '@mui/icons-material/Delete';
+import CloseIcon from '@mui/icons-material/Close';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import Alert from '@mui/material/Alert';
@@ -27,7 +27,7 @@ function getOutcomeChip(status: HistoryEntry['status']) {
           icon={<CheckCircleIcon />}
           label="Verified"
           size="small"
-          sx={{ bgcolor: '#E8F5E9', color: '#2E7D32', fontWeight: 600 }}
+          sx={{ bgcolor: '#E8F5E9', color: '#1B5E20', fontWeight: 600 }}
         />
       );
     case 'rejected':
@@ -36,7 +36,7 @@ function getOutcomeChip(status: HistoryEntry['status']) {
           icon={<WarningAmberIcon />}
           label="Rejected"
           size="small"
-          sx={{ bgcolor: '#FFF3E0', color: '#ED6C02', fontWeight: 600 }}
+          sx={{ bgcolor: '#FFF3E0', color: '#C45000', fontWeight: 600 }}
         />
       );
     case 'error':
@@ -45,7 +45,7 @@ function getOutcomeChip(status: HistoryEntry['status']) {
           icon={<ErrorOutlineIcon />}
           label="Error"
           size="small"
-          sx={{ bgcolor: '#FFEBEE', color: '#D32F2F', fontWeight: 600 }}
+          sx={{ bgcolor: '#FFEBEE', color: '#B71C1C', fontWeight: 600 }}
         />
       );
   }
@@ -74,9 +74,10 @@ export default function UploadHistory({ entries, isAtLimit, onRemove }: UploadHi
         </Alert>
       )}
 
-      <Stack spacing={1.5}>
+      <Stack component="ul" role="list" spacing={1.5} sx={{ listStyle: 'none', p: 0, m: 0 }}>
         {entries.map((entry) => (
           <Paper
+            component="li"
             key={entry.id}
             elevation={0}
             sx={{
@@ -109,7 +110,7 @@ export default function UploadHistory({ entries, isAtLimit, onRemove }: UploadHi
               aria-label={`Remove ${entry.fileName}`}
               sx={{ color: 'text.disabled', '&:hover': { color: 'error.main' } }}
             >
-              <DeleteIcon fontSize="small" />
+              <CloseIcon fontSize="small" />
             </IconButton>
           </Paper>
         ))}

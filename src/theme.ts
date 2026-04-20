@@ -13,15 +13,15 @@ const theme = createTheme({
       contrastText: '#FFFFFF',
     },
     success: {
-      main: '#2E7D32',
+      main: '#1B5E20',
       light: '#E8F5E9',
     },
     warning: {
-      main: '#ED6C02',
+      main: '#C45000',
       light: '#FFF3E0',
     },
     error: {
-      main: '#D32F2F',
+      main: '#B71C1C',
       light: '#FFEBEE',
     },
     background: {
@@ -94,6 +94,26 @@ const theme = createTheme({
         },
         bar: {
           borderRadius: 0,
+        },
+      },
+    },
+    MuiButtonBase: {
+      styleOverrides: {
+        root: {
+          '&:focus-visible': {
+            outline: '2px solid #FFB800',
+            outlineOffset: 2,
+          },
+        },
+      },
+    },
+    MuiLink: {
+      styleOverrides: {
+        root: {
+          '&:focus-visible': {
+            outline: '2px solid #FFB800',
+            outlineOffset: 2,
+          },
         },
       },
     },

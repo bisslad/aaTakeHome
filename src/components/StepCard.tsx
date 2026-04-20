@@ -16,6 +16,7 @@ export default function StepCard({ visible, question, subtitle, children }: Step
     <Fade in={visible} timeout={400}>
       <Paper
         elevation={0}
+        aria-hidden={!visible}
         sx={{
           p: { xs: 3, sm: 4 },
           border: '1px solid',

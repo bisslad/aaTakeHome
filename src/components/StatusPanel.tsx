@@ -7,6 +7,7 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Fade from '@mui/material/Fade';
 import LinearProgress from '@mui/material/LinearProgress';
+import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { UseDocumentUploadReturn } from '../hooks/useDocumentUpload';
@@ -22,6 +23,8 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
 
   return (
     <Box
+      role="status"
+      aria-live="polite"
       sx={{
         position: 'relative',
         minHeight: 220,
@@ -29,7 +32,7 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
     >
       {/* IDLE */}
       <Fade in={uploadState === 'IDLE'}>
-        <Box sx={{ textAlign: 'center', py: 4, ...(uploadState !== 'IDLE' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
+        <Box aria-hidden={uploadState !== 'IDLE'} sx={{ textAlign: 'center', py: 4, ...(uploadState !== 'IDLE' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <CloudUploadIcon sx={{ fontSize: 52, color: 'grey.300', mb: 1.5 }} />
           <Typography variant="body1" sx={{ color: 'text.secondary' }}>
             Upload your document to begin
@@ -39,7 +42,7 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
 
       {/* SELECTED */}
       <Fade in={uploadState === 'SELECTED'}>
-        <Box sx={{ textAlign: 'center', py: 4, ...(uploadState !== 'SELECTED' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
+        <Box aria-hidden={uploadState !== 'SELECTED'} sx={{ textAlign: 'center', py: 4, ...(uploadState !== 'SELECTED' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <DescriptionIcon sx={{ fontSize: 48, color: 'primary.main', mb: 1.5 }} />
           <Typography variant="body1" sx={{ color: 'text.primary', fontWeight: 500 }}>
             Ready to submit — review your file
@@ -49,7 +52,7 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
 
       {/* PROCESSING (upload + scan) */}
       <Fade in={uploadState === 'UPLOADING' || uploadState === 'SCANNING'}>
-        <Box sx={{ py: 4, ...(uploadState !== 'UPLOADING' && uploadState !== 'SCANNING' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
+        <Box aria-hidden={uploadState !== 'UPLOADING' && uploadState !== 'SCANNING'} sx={{ py: 4, ...(uploadState !== 'UPLOADING' && uploadState !== 'SCANNING' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <Typography variant="body1" sx={{ mb: 2, fontWeight: 500 }}>
             {scanMessage || 'Processing your document…'}
           </Typography>
@@ -63,19 +66,26 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
           <Typography variant="caption" sx={{ color: 'text.secondary', mt: 0.5, display: 'block' }}>
             {progress}% complete
           </Typography>
+          {uploadState === 'SCANNING' && (
+            <Box sx={{ mt: 2 }}>
+              <Skeleton variant="rectangular" height={24} sx={{ mb: 1 }} />
+              <Skeleton variant="rectangular" height={24} width="75%" sx={{ mb: 1 }} />
+              <Skeleton variant="rectangular" height={24} width="50%" />
+            </Box>
+          )}
         </Box>
       </Fade>
 
       {/* SUCCESS */}
       <Fade in={uploadState === 'SUCCESS'}>
-        <Box sx={{ py: 2, ...(uploadState !== 'SUCCESS' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
+        <Box aria-hidden={uploadState !== 'SUCCESS'} sx={{ py: 2, ...(uploadState !== 'SUCCESS' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           {result && <SuccessCard result={result} />}
         </Box>
       </Fade>
 
       {/* REJECTED */}
       <Fade in={uploadState === 'REJECTED'}>
-        <Box sx={{ py: 2, ...(uploadState !== 'REJECTED' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
+        <Box aria-hidden={uploadState !== 'REJECTED'} sx={{ py: 2, ...(uploadState !== 'REJECTED' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           {result?.reason && <RejectionCard reason={result.reason} />}
           <Box sx={{ ml: 5.5, mt: 2 }}>
             <Button
@@ -92,7 +102,7 @@ export default function StatusPanel({ upload }: StatusPanelProps) {
 
       {/* ERROR */}
       <Fade in={uploadState === 'ERROR'}>
-        <Box sx={{ py: 2, ...(uploadState !== 'ERROR' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
+        <Box aria-hidden={uploadState !== 'ERROR'} sx={{ py: 2, ...(uploadState !== 'ERROR' && { position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none' }) }}>
           <Card
             elevation={0}
             sx={{

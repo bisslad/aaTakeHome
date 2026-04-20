@@ -68,7 +68,7 @@ export default function App() {
       >
         <Header />
 
-        <Container maxWidth="sm" sx={{ flex: 1, py: { xs: 3, sm: 4 } }}>
+        <Container component="main" maxWidth="sm" sx={{ flex: 1, py: { xs: 3, sm: 4 } }}>
           {/* Journey stepper */}
           <JourneyStepper
             currentStep={journey.currentStageIndex}

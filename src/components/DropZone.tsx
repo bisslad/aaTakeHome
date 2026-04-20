@@ -55,6 +55,17 @@ export default function DropZone({ onFileSelected, disabled = false }: DropZoneP
     if (!disabled) inputRef.current?.click();
   }, [disabled]);
 
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (disabled) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        inputRef.current?.click();
+      }
+    },
+    [disabled],
+  );
+
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
@@ -68,7 +79,12 @@ export default function DropZone({ onFileSelected, disabled = false }: DropZoneP
   return (
     <Box>
       <Box
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        aria-label="Upload document — drag and drop or press Enter to browse"
+        aria-disabled={disabled}
         onClick={handleClick}
+        onKeyDown={handleKeyDown}
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
@@ -82,6 +98,11 @@ export default function DropZone({ onFileSelected, disabled = false }: DropZoneP
           bgcolor: isDragOver ? 'rgba(255, 184, 0, 0.06)' : 'background.paper',
           transition: 'all 0.2s ease-in-out',
           opacity: disabled ? 0.5 : 1,
+          '&:focus-visible': {
+            outline: '2px solid',
+            outlineColor: 'primary.main',
+            outlineOffset: 2,
+          },
           '&:hover': disabled
             ? {}
             : {
