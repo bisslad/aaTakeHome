@@ -70,6 +70,7 @@ export default function UploadHistory({ entries, isAtLimit, onRemove }: UploadHi
       {isAtLimit && (
         <Alert severity="info" sx={{ mb: 2 }}>
           You have reached the maximum of {MAX_ENTRIES} document uploads for this session.
+          {' '}You may remove failed or rejected uploads to continue.
         </Alert>
       )}
 

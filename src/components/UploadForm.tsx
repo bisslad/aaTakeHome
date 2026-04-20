@@ -12,9 +12,10 @@ interface UploadFormProps {
   upload: UseDocumentUploadReturn;
   onContinue?: () => void;
   continueLabel?: string;
+  disabled?: boolean;
 }
 
-export default function UploadForm({ upload, onContinue, continueLabel = 'Continue to next document' }: UploadFormProps) {
+export default function UploadForm({ upload, onContinue, continueLabel = 'Continue to next document', disabled = false }: UploadFormProps) {
   const {
     uploadState,
     file,
@@ -39,7 +40,7 @@ export default function UploadForm({ upload, onContinue, continueLabel = 'Contin
         subtitle="Drag and drop your file or click to browse"
       >
         {!file ? (
-          <DropZone onFileSelected={selectFile} disabled={isProcessing} />
+          <DropZone onFileSelected={selectFile} disabled={isProcessing || disabled} />
         ) : (
           <Stack spacing={2.5}>
             <FilePreview

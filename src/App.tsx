@@ -134,6 +134,7 @@ export default function App() {
               <UploadForm
                 upload={upload}
                 onContinue={handleContinue}
+                disabled={history.isAtLimit}
                 continueLabel={
                   journey.currentStageIndex < JOURNEY_STAGES.length - 1
                     ? 'Continue to next document'
